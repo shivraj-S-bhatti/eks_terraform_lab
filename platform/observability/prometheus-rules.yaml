@@ -1,0 +1,38 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ai-lab-alerts
+  namespace: observability
+  labels:
+    release: kube-prom-stack
+spec:
+  groups:
+    - name: ai-lab
+      rules:
+        - alert: ModelP95LatencyTooHigh
+          expr: histogram_quantile(0.95, sum(rate(model_request_latency_seconds_bucket[5m])) by (le)) > 0.9
+          for: 5m
+          labels:
+            severity: page
+            service: model
+          annotations:
+            summary: model p95 latency exceeded the SLO target
+            runbook_url: https://github.com/shivraj-S-bhatti/eks_terraform_lab/blob/main/docs/tutorial.md#failure-injection-and-debugging
+        - alert: GatewayErrorBudgetBurn
+          expr: sum(rate(gateway_requests_total{outcome="error"}[5m])) / sum(rate(gateway_requests_total[5m])) > 0.03
+          for: 10m
+          labels:
+            severity: ticket
+            service: gateway
+          annotations:
+            summary: gateway error budget burn is above 3%
+            runbook_url: https://github.com/shivraj-S-bhatti/eks_terraform_lab/blob/main/docs/experiments.md#error-budget-and-slo-reporting
+        - alert: ModelReplicaSaturation
+          expr: sum(model_inflight_requests) > 9 * count(up{job=~".*model.*"})
+          for: 3m
+          labels:
+            severity: page
+            service: model
+          annotations:
+            summary: model replicas are carrying too much concurrent load
+            runbook_url: https://github.com/shivraj-S-bhatti/eks_terraform_lab/blob/main/docs/architecture.md#autoscaling-control-loop

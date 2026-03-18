@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model
+  namespace: ai-lab
+  labels:
+    app: model
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: model
+  template:
+    metadata:
+      labels:
+        app: model
+    spec:
+      containers:
+        - name: model
+          image: ghcr.io/shivraj-S-bhatti/eks-terraform-lab/model:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: MODEL_NAME
+              value: cpu-sim-encoder
+            - name: MODEL_BASE_LATENCY_MS
+              value: "140"
+            - name: MODEL_TOKEN_COST_MS
+              value: "1.35"
+            - name: MODEL_SLOWDOWN_PERCENT
+              value: "0"
+            - name: MODEL_FAILURE_PERCENT
+              value: "0"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otel-collector.observability.svc.cluster.local:4318
+            - name: OTEL_SERVICE_NAME
+              value: model
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 350m
+              memory: 384Mi
+            limits:
+              cpu: 1200m
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model
+  namespace: ai-lab
+  labels:
+    app: model
+spec:
+  selector:
+    app: model
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+  type: ClusterIP

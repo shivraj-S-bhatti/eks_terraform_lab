@@ -1,0 +1,30 @@
+name: validate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Simulate
+        run: python3 experiments/scale_simulator.py --output-dir docs/assets/simulator
+
+      - name: Compile Python
+        run: python3 -m compileall apps experiments
+
+      - name: Check shell scripts
+        run: |
+          bash -n scripts/bootstrap_cluster.sh
+          bash -n scripts/fault_injection.sh

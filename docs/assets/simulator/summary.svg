@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460">
+<rect width="980" height="460" fill="#f8fafc" rx="18" />
+<text x="65" y="30" font-size="20" font-family="Arial, Helvetica, sans-serif" fill="#102a43">Outcome Summary</text>
+<text x="65" y="48" font-size="12" font-family="Arial, Helvetica, sans-serif" fill="#52606d">Lower is better for every metric except max replicas, which is intentionally omitted here.</text>
+<line x1="65" y1="390.00" x2="945" y2="390.00" stroke="#d7dde5" stroke-width="1" />
+<text x="57" y="394.00" text-anchor="end" font-size="12" fill="#4a5565">0%</text>
+<line x1="65" y1="324.00" x2="945" y2="324.00" stroke="#d7dde5" stroke-width="1" />
+<text x="57" y="328.00" text-anchor="end" font-size="12" fill="#4a5565">20%</text>
+<line x1="65" y1="258.00" x2="945" y2="258.00" stroke="#d7dde5" stroke-width="1" />
+<text x="57" y="262.00" text-anchor="end" font-size="12" fill="#4a5565">40%</text>
+<line x1="65" y1="192.00" x2="945" y2="192.00" stroke="#d7dde5" stroke-width="1" />
+<text x="57" y="196.00" text-anchor="end" font-size="12" fill="#4a5565">60%</text>
+<line x1="65" y1="126.00" x2="945" y2="126.00" stroke="#d7dde5" stroke-width="1" />
+<text x="57" y="130.00" text-anchor="end" font-size="12" fill="#4a5565">80%</text>
+<line x1="65" y1="60.00" x2="945" y2="60.00" stroke="#d7dde5" stroke-width="1" />
+<text x="57" y="64.00" text-anchor="end" font-size="12" fill="#4a5565">100%</text>
+<rect x="101.00" y="60.00" width="46" height="330.00" fill="#c2410c" rx="6" />
+<rect x="159.00" y="329.40" width="46" height="60.60" fill="#0f766e" rx="6" />
+<text x="124.00" y="52.00" text-anchor="middle" font-size="11" fill="#102a43">28090.0</text>
+<text x="182.00" y="321.40" text-anchor="middle" font-size="11" fill="#102a43">5158.0</text>
+<text x="153.00" y="436" text-anchor="middle" font-size="12" fill="#102a43">Peak p95 (ms)</text>
+<rect x="277.00" y="60.00" width="46" height="330.00" fill="#c2410c" rx="6" />
+<rect x="335.00" y="330.40" width="46" height="59.60" fill="#0f766e" rx="6" />
+<text x="300.00" y="52.00" text-anchor="middle" font-size="11" fill="#102a43">1382.5</text>
+<text x="358.00" y="322.40" text-anchor="middle" font-size="11" fill="#102a43">249.7</text>
+<text x="329.00" y="436" text-anchor="middle" font-size="12" fill="#102a43">Peak queue</text>
+<rect x="453.00" y="60.00" width="46" height="330.00" fill="#c2410c" rx="6" />
+<rect x="511.00" y="334.18" width="46" height="55.82" fill="#0f766e" rx="6" />
+<text x="476.00" y="52.00" text-anchor="middle" font-size="11" fill="#102a43">10.6</text>
+<text x="534.00" y="326.18" text-anchor="middle" font-size="11" fill="#102a43">1.8</text>
+<text x="505.00" y="436" text-anchor="middle" font-size="12" fill="#102a43">Error rate (%)</text>
+<rect x="629.00" y="60.00" width="46" height="330.00" fill="#c2410c" rx="6" />
+<rect x="687.00" y="164.21" width="46" height="225.79" fill="#0f766e" rx="6" />
+<text x="652.00" y="52.00" text-anchor="middle" font-size="11" fill="#102a43">95.0</text>
+<text x="710.00" y="156.21" text-anchor="middle" font-size="11" fill="#102a43">65.0</text>
+<text x="681.00" y="436" text-anchor="middle" font-size="12" fill="#102a43">Recovery (s)</text>
+<rect x="805.00" y="60.00" width="46" height="330.00" fill="#c2410c" rx="6" />
+<rect x="863.00" y="100.33" width="46" height="289.67" fill="#0f766e" rx="6" />
+<text x="828.00" y="52.00" text-anchor="middle" font-size="11" fill="#102a43">7242.0</text>
+<text x="886.00" y="92.33" text-anchor="middle" font-size="11" fill="#102a43">6357.0</text>
+<text x="857.00" y="436" text-anchor="middle" font-size="12" fill="#102a43">Pod-seconds</text>
+<rect x="738" y="24" width="15" height="15" fill="#c2410c" rx="3" />
+<text x="760" y="36" font-size="12" font-family="Arial, Helvetica, sans-serif" fill="#102a43">CPU-only HPA</text>
+<rect x="848" y="24" width="15" height="15" fill="#0f766e" rx="3" />
+<text x="870" y="36" font-size="12" font-family="Arial, Helvetica, sans-serif" fill="#102a43">SLO-aware</text>
+</svg>

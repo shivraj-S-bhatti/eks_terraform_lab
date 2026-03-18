@@ -1,0 +1,40 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: model-slo-aware
+  namespace: ai-lab
+spec:
+  scaleTargetRef:
+    name: model
+  minReplicaCount: 2
+  maxReplicaCount: 12
+  pollingInterval: 15
+  cooldownPeriod: 90
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 120
+          policies:
+            - type: Pods
+              value: 2
+              periodSeconds: 60
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies:
+            - type: Pods
+              value: 3
+              periodSeconds: 15
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://kube-prom-stack-prometheus.observability.svc.cluster.local:9090
+        metricName: model_inflight_requests
+        query: sum(model_inflight_requests)
+        threshold: "10"
+    - type: prometheus
+      metadata:
+        serverAddress: http://kube-prom-stack-prometheus.observability.svc.cluster.local:9090
+        metricName: model_p95_latency_seconds
+        query: histogram_quantile(0.95, sum(rate(model_request_latency_seconds_bucket[2m])) by (le))
+        threshold: "0.75"
